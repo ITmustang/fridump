@@ -105,9 +105,9 @@ logging.basicConfig(format='%(levelname)s:%(message)s', level=DEBUG_LEVEL)
 session = None
 try:
     if USB:
-        session = frida.get_usb_device().attach(APP_NAME)
+        session = frida.get_usb_device().attach(int(APP_NAME) if str(APP_NAME).isdigit() else APP_NAME)
     else:
-        session = frida.attach(APP_NAME)
+        session = frida.attach(int(APP_NAME) if str(APP_NAME).isdigit() else APP_NAME)
 except Exception as e:
     print("Can't connect to App. Have you connected the device?")
     logging.debug(str(e))
